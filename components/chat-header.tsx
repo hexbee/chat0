@@ -1,13 +1,15 @@
 "use client";
 
-import { Menu, Bot, Sparkles } from "lucide-react";
+import { Menu, Bot, Sparkles, Plus } from "lucide-react";
 
 export type ChatHeaderProps = {
   onToggleSidebar: () => void;
   sidebarOpen: boolean;
+  title: string;
+  onNewConversation: () => void;
 };
 
-export function ChatHeader({ onToggleSidebar, sidebarOpen }: ChatHeaderProps) {
+export function ChatHeader({ onToggleSidebar, sidebarOpen, title, onNewConversation }: ChatHeaderProps) {
   return (
     <header className="flex items-center justify-between border-b border-border/60 bg-slate-900/40 px-4 py-3 backdrop-blur">
       <div className="flex items-center gap-3">
@@ -30,9 +32,20 @@ export function ChatHeader({ onToggleSidebar, sidebarOpen }: ChatHeaderProps) {
               Powered by Vercel AI SDK
               <Sparkles className="h-3 w-3 text-accent" />
             </p>
+            <p className="mt-2 max-w-xs truncate text-sm font-medium text-slate-200 sm:max-w-sm">
+              {title}
+            </p>
           </div>
         </div>
       </div>
+      <button
+        type="button"
+        onClick={onNewConversation}
+        className="inline-flex items-center gap-2 rounded-full border border-accent/50 bg-accent/10 px-4 py-2 text-sm font-semibold text-accent transition hover:bg-accent/20"
+      >
+        <Plus className="h-4 w-4" />
+        <span className="hidden sm:inline">New chat</span>
+      </button>
     </header>
   );
 }
